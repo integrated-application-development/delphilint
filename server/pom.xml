@@ -10,8 +10,10 @@
   <packaging>pom</packaging>
 
   <modules>
-    <module>delphilint-server</module>
     <module>sonarlint-core-overrides</module>
+    <module>delphilint-core</module>
+    <module>delphilint-server</module>
+    <module>delphilint-cli</module>
   </modules>
   
   <name>DelphiLint Server</name>
@@ -24,6 +26,11 @@
       <dependency>
         <groupId>au.com.integradev.delphilint</groupId>
         <artifactId>sonarlint-core-overrides</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>au.com.integradev.delphilint</groupId>
+        <artifactId>delphilint-core</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>

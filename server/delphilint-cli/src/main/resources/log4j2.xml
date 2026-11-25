@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <!-- stdout carries the JSON report, so all logging goes to stderr. -->
+    <Console name="StdErr" target="SYSTEM_ERR">
+      <PatternLayout pattern="[%d{HH:mm:ss.SSS} %5level] %logger{1}: %msg%n"/>
+    </Console>
+  </Appenders>
+  <Loggers>
+    <!-- delphilint.cli.logLevel is set to info by -\-verbose (or by -D on the java command line). -->
+    <Root level="${sys:delphilint.cli.logLevel:-warn}">
+      <AppenderRef ref="StdErr"/>
+    </Root>
+  </Loggers>
+</Configuration>

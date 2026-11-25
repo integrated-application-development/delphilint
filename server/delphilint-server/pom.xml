@@ -45,6 +45,10 @@
       <artifactId>sonarlint-core-overrides</artifactId>
     </dependency>
     <dependency>
+      <groupId>au.com.integradev.delphilint</groupId>
+      <artifactId>delphilint-core</artifactId>
+    </dependency>
+    <dependency>
       <groupId>org.sonarsource.sonarlint.core</groupId>
       <artifactId>sonarlint-analysis-engine</artifactId>
     </dependency>

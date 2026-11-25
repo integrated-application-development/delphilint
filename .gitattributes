@@ -4,4 +4,4 @@
 *.gif -text
 *.dproj -text
 
-server/delphilint-server/src/test/resources/au/com/integradev/delphilint/analysis/charsetDetection/* -text
+server/delphilint-core/src/test/resources/au/com/integradev/delphilint/analysis/charsetDetection/* -text

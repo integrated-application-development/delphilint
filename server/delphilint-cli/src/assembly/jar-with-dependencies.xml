@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Like the predefined jar-with-dependencies descriptor, but with a fixed order for classes that
+  exist in more than one dependency. The archiver keeps the first copy of a class, so:
+
+  1. sonarlint-core-overrides first: its Language class (with DELPHI) shadows sonarlint-core's.
+  2. The SonarLint 9.3.1 artifacts DelphiLint is compiled against (sonarlint-plugin-commons,
+     -commons, -plugin-api, -analysis-engine, ...). sonarlint-plugin-api replaces classes of
+     sonar-plugin-api, e.g. org.sonar.api.utils.log.Loggers without slf4j.
+  3. All other dependencies, among them sonar-plugin-api.
+  4. sonarlint-core 9.8 last: it is a shaded jar that also contains 9.8 copies of the classes
+     from step 2 (e.g. PluginsLoader$Configuration with another constructor).
+
+  With the predefined descriptor the order depends on the dependency list, and a local build of
+  delphilint-server from master (Maven 3.9.11, maven-assembly-plugin 3.8.0) picks the wrong
+  copies of both, failing with NoSuchFieldError: Language.DELPHI at startup.
+-->
+<assembly xmlns="http://maven.apache.org/ASSEMBLY/2.2.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/ASSEMBLY/2.2.0 https://maven.apache.org/xsd/assembly-2.2.0.xsd">
+  <id>jar-with-dependencies</id>
+  <formats>
+    <format>jar</format>
+  </formats>
+  <includeBaseDirectory>false</includeBaseDirectory>
+  <dependencySets>
+    <dependencySet>
+      <outputDirectory>/</outputDirectory>
+      <useProjectArtifact>false</useProjectArtifact>
+      <unpack>true</unpack>
+      <scope>runtime</scope>
+      <includes>
+        <include>au.com.integradev.delphilint:sonarlint-core-overrides</include>
+      </includes>
+    </dependencySet>
+    <dependencySet>
+      <outputDirectory>/</outputDirectory>
+      <useProjectArtifact>false</useProjectArtifact>
+      <unpack>true</unpack>
+      <scope>runtime</scope>
+      <includes>
+        <include>org.sonarsource.sonarlint.core:*</include>
+      </includes>
+      <excludes>
+        <exclude>org.sonarsource.sonarlint.core:sonarlint-core</exclude>
+      </excludes>
+    </dependencySet>
+    <dependencySet>
+      <outputDirectory>/</outputDirectory>
+      <useProjectArtifact>true</useProjectArtifact>
+      <unpack>true</unpack>
+      <scope>runtime</scope>
+      <excludes>
+        <exclude>au.com.integradev.delphilint:sonarlint-core-overrides</exclude>
+        <exclude>org.sonarsource.sonarlint.core:*</exclude>
+      </excludes>
+    </dependencySet>
+    <dependencySet>
+      <outputDirectory>/</outputDirectory>
+      <useProjectArtifact>false</useProjectArtifact>
+      <unpack>true</unpack>
+      <scope>runtime</scope>
+      <includes>
+        <include>org.sonarsource.sonarlint.core:sonarlint-core</include>
+      </includes>
+    </dependencySet>
+  </dependencySets>
+</assembly>
