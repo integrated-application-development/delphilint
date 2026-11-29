@@ -100,7 +100,7 @@ begin
   BuildLogger.Debug(CMsg);
 
   LogLines := GetLog;
-  Assert.AreEqual(1, Length(LogLines));
+  Assert.AreEqual<NativeInt>(1, Length(LogLines));
   Assert.IsMatch(CTimeStrRegex + ' \[DBUG\] ' + CMsg, LogLines[0]);
 end;
 
@@ -116,7 +116,7 @@ begin
   BuildLogger.Debug(CFormatMsg, ['debug', 123]);
 
   LogLines := GetLog;
-  Assert.AreEqual(Length(LogLines), 1);
+  Assert.AreEqual<NativeInt>(1, Length(LogLines));
   Assert.IsMatch(CTimeStrRegex + ' \[DBUG\] ' + CExpectedMsgRegex, LogLines[0]);
 end;
 
@@ -131,7 +131,7 @@ begin
   BuildLogger.Info(CMsg);
 
   LogLines := GetLog;
-  Assert.AreEqual(Length(LogLines), 1);
+  Assert.AreEqual<NativeInt>(1, Length(LogLines));
   Assert.IsMatch(CTimeStrRegex + ' \[INFO\] ' + CMsg, LogLines[0]);
 end;
 
@@ -147,7 +147,7 @@ begin
   BuildLogger.Info(CFormatMsg, ['info', 123]);
 
   LogLines := GetLog;
-  Assert.AreEqual(Length(LogLines), 1);
+  Assert.AreEqual<NativeInt>(1, Length(LogLines));
   Assert.IsMatch(CTimeStrRegex + ' \[INFO\] ' + CExpectedMsgRegex, LogLines[0]);
 end;
 
@@ -162,7 +162,7 @@ begin
   BuildLogger.Warn(CMsg);
 
   LogLines := GetLog;
-  Assert.AreEqual(Length(LogLines), 1);
+  Assert.AreEqual<NativeInt>(1, Length(LogLines));
   Assert.IsMatch(CTimeStrRegex + ' \[WARN\] ' + CMsg, LogLines[0]);
 end;
 
@@ -178,7 +178,7 @@ begin
   BuildLogger.Warn(CFormatMsg, ['warning', 123]);
 
   LogLines := GetLog;
-  Assert.AreEqual(Length(LogLines), 1);
+  Assert.AreEqual<NativeInt>(1, Length(LogLines));
   Assert.IsMatch(CTimeStrRegex + ' \[WARN\] ' + CExpectedMsgRegex, LogLines[0]);
 end;
 

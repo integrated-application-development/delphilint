@@ -144,11 +144,11 @@ begin
   CallbackCalled := False;
 
   Handler := TEditLineHandler.Create(
-    procedure (OldLine: Integer; NewLine: Integer; Data: Integer) begin
+    procedure (OldLine: Integer; NewLine: Integer; Data: IntPtr) begin
       CallbackCalled := True;
       Assert.AreEqual(1, OldLine);
       Assert.AreEqual(2, NewLine);
-      Assert.AreEqual(3, Data);
+      Assert.AreEqual<IntPtr>(3, Data);
     end);
   try
     Handler.OnLineChanged(1, 2, 3);
@@ -415,15 +415,15 @@ begin
   try
     Handler.OnViewActivated(MockView);
 
-    Assert.AreEqual(2, MockLineTracker.MockedLines.Count);
+    Assert.AreEqual<NativeInt>(2, MockLineTracker.MockedLines.Count);
     Assert.AreEqual(5, MockLineTracker.MockedLines[5]);
     Assert.AreEqual(10, MockLineTracker.MockedLines[10]);
 
     MockLineTracker.Clear;
-    Assert.AreEqual(0, MockLineTracker.MockedLines.Count);
+    Assert.AreEqual<NativeInt>(0, MockLineTracker.MockedLines.Count);
 
     Handler.OnViewActivated(MockView);
-    Assert.AreEqual(0, MockLineTracker.MockedLines.Count);
+    Assert.AreEqual<NativeInt>(0, MockLineTracker.MockedLines.Count);
   finally
     FreeAndNil(Handler);
   end;
@@ -465,7 +465,7 @@ begin
       Assert.Fail('Unknown view adding type');
     end;
 
-    Assert.AreEqual(2, MockLineTracker.MockedLines.Count);
+    Assert.AreEqual<NativeInt>(2, MockLineTracker.MockedLines.Count);
     Assert.AreEqual(5, MockLineTracker.MockedLines[5]);
     Assert.AreEqual(10, MockLineTracker.MockedLines[10]);
   finally
@@ -508,7 +508,7 @@ begin
   try
     Handler.OnViewAdded(MockView);
 
-    Assert.AreEqual(1, MockLineTracker.MockedNotifiers.Count);
+    Assert.AreEqual<NativeInt>(1, MockLineTracker.MockedNotifiers.Count);
     LineHandler := MockLineTracker.MockedNotifiers[0];
 
     LineHandler.OnLineChanged(24, 25, 20);

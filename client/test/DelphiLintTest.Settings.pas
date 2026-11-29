@@ -335,7 +335,7 @@ const
   CCategory = 'SonarHost';
   CName = 'Tokens';
 begin
-  Assert.AreEqual(0, FSettings.SonarHostTokensMap.Count);
+  Assert.AreEqual<NativeInt>(0, FSettings.SonarHostTokensMap.Count);
 
   SetSetting(CCategory, CName + '_Size', '1');
   SetSetting(
@@ -343,7 +343,7 @@ begin
     CName + '_0',
     'project1@https://sonar.example.com=token1,project2@https://sonar.foo.bar=token2');
   FSettings.Load;
-  Assert.AreEqual(2, FSettings.SonarHostTokensMap.Count);
+  Assert.AreEqual<NativeInt>(2, FSettings.SonarHostTokensMap.Count);
   Assert.AreEqual(
     'token1',
     FSettings.SonarHostTokensMap[
@@ -370,11 +370,11 @@ const
   CCategory = 'SonarHost';
   CName = 'Tokens';
 begin
-  Assert.AreEqual(0, FSettings.SonarHostTokensMap.Count);
+  Assert.AreEqual<NativeInt>(0, FSettings.SonarHostTokensMap.Count);
 
   SetSetting(CCategory, CName, 'project1@https://sonar.example.com=token1,project2@https://sonar.foo.bar=token2');
   FSettings.Load;
-  Assert.AreEqual(2, FSettings.SonarHostTokensMap.Count);
+  Assert.AreEqual<NativeInt>(2, FSettings.SonarHostTokensMap.Count);
   Assert.AreEqual(
     'token1',
     FSettings.SonarHostTokensMap[
@@ -412,7 +412,7 @@ begin
     + 'project4@https://sonar.foo.bar=');
 
   FSettings.Load;
-  Assert.AreEqual(4, FSettings.SonarHostTokensMap.Count);
+  Assert.AreEqual<NativeInt>(4, FSettings.SonarHostTokensMap.Count);
   Assert.AreEqual(
     'token1',
     FSettings.GetSonarHostToken('https://sonar.example.com', 'project1'));
@@ -434,7 +434,7 @@ const
   CCategory = 'Standalone';
   CName = 'DisabledRules';
 begin
-  Assert.AreEqual(0, FSettings.SonarHostTokensMap.Count);
+  Assert.AreEqual<NativeInt>(0, FSettings.SonarHostTokensMap.Count);
 
   SetSetting(CCategory, CName + '_Size', '1');
   SetSetting(

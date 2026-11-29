@@ -155,11 +155,11 @@ begin
 
   try
     LiveIssue := TLiveIssueImpl.Create(IssueData, ['abc'], False);
-    Assert.AreEqual(1, LiveIssue.QuickFixes.Count);
+    Assert.AreEqual<NativeInt>(1, LiveIssue.QuickFixes.Count);
 
     QuickFix := LiveIssue.QuickFixes[0];
     Assert.AreEqual('qf1', QuickFix.Message);
-    Assert.AreEqual(1, QuickFix.TextEdits.Count);
+    Assert.AreEqual<NativeInt>(1, QuickFix.TextEdits.Count);
 
     Edit := QuickFix.TextEdits[0];
     Assert.AreEqual(Edit.Replacement, 'foo replacement');
