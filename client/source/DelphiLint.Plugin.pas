@@ -118,7 +118,6 @@ implementation
 uses
     System.SysUtils
   , System.UITypes
-  , System.IOUtils
   , Vcl.ComCtrls
   , Vcl.Dialogs
   , Winapi.Windows

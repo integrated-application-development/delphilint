@@ -67,17 +67,19 @@ class DelphiLintInputFileTest {
             Path.of("Utf16File.pas"),
             StandardCharsets.UTF_16LE);
     assertEquals(
-        "unit Utf16File;\r\n"
-            + "\r\n"
-            + "interface\r\n"
-            + "\r\n"
-            + "type\r\n"
-            + "  TMy\uD83C\uDF55Pizza = class\r\n"
-            + "  end;\r\n"
-            + "\r\n"
-            + "implementation\r\n"
-            + "\r\n"
-            + "end.",
+        """
+        unit Utf16File;\r
+        \r
+        interface\r
+        \r
+        type\r
+          TMy\uD83C\uDF55Pizza = class\r
+          end;\r
+        \r
+        implementation\r
+        \r
+        end.\
+        """,
         file.contents());
   }
 
@@ -89,17 +91,19 @@ class DelphiLintInputFileTest {
             Path.of("Utf8File.pas"),
             StandardCharsets.UTF_8);
     assertEquals(
-        "unit Utf8File;\r\n"
-            + "\r\n"
-            + "interface\r\n"
-            + "\r\n"
-            + "type\r\n"
-            + "  TMy\uD83C\uDF55Pizza = class\r\n"
-            + "  end;\r\n"
-            + "\r\n"
-            + "implementation\r\n"
-            + "\r\n"
-            + "end.",
+        """
+        unit Utf8File;\r
+        \r
+        interface\r
+        \r
+        type\r
+          TMy\uD83C\uDF55Pizza = class\r
+          end;\r
+        \r
+        implementation\r
+        \r
+        end.\
+        """,
         file.contents());
   }
 

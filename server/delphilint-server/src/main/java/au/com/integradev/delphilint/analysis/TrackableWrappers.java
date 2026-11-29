@@ -136,20 +136,14 @@ public final class TrackableWrappers {
 
     @Override
     public IssueSeverity getSeverity() {
-      switch (issue.getSeverity()) {
-        case INFO:
-          return IssueSeverity.INFO;
-        case MINOR:
-          return IssueSeverity.MINOR;
-        case MAJOR:
-          return IssueSeverity.MAJOR;
-        case BLOCKER:
-          return IssueSeverity.BLOCKER;
-        case CRITICAL:
-          return IssueSeverity.CRITICAL;
-        default:
-          throw new NotImplementedException("Unknown issue severity");
-      }
+      return switch (issue.getSeverity()) {
+        case INFO -> IssueSeverity.INFO;
+        case MINOR -> IssueSeverity.MINOR;
+        case MAJOR -> IssueSeverity.MAJOR;
+        case BLOCKER -> IssueSeverity.BLOCKER;
+        case CRITICAL -> IssueSeverity.CRITICAL;
+        default -> throw new NotImplementedException("Unknown issue severity");
+      };
     }
 
     @Override
@@ -159,18 +153,13 @@ public final class TrackableWrappers {
 
     @Override
     public RuleType getType() {
-      switch (issue.getType()) {
-        case BUG:
-          return RuleType.BUG;
-        case CODE_SMELL:
-          return RuleType.CODE_SMELL;
-        case VULNERABILITY:
-          return RuleType.VULNERABILITY;
-        case SECURITY_HOTSPOT:
-          return RuleType.SECURITY_HOTSPOT;
-        default:
-          throw new NotImplementedException("Unknown rule type");
-      }
+      return switch (issue.getType()) {
+        case BUG -> RuleType.BUG;
+        case CODE_SMELL -> RuleType.CODE_SMELL;
+        case VULNERABILITY -> RuleType.VULNERABILITY;
+        case SECURITY_HOTSPOT -> RuleType.SECURITY_HOTSPOT;
+        default -> throw new NotImplementedException("Unknown rule type");
+      };
     }
 
     @Override

@@ -28,19 +28,13 @@ public enum RuleSeverity {
   BLOCKER;
 
   public static RuleSeverity fromSonarLintIssueSeverity(IssueSeverity severity) {
-    switch (severity) {
-      case INFO:
-        return RuleSeverity.INFO;
-      case MINOR:
-        return RuleSeverity.MINOR;
-      case MAJOR:
-        return RuleSeverity.MAJOR;
-      case BLOCKER:
-        return RuleSeverity.BLOCKER;
-      case CRITICAL:
-        return RuleSeverity.CRITICAL;
-      default:
-        throw new NotImplementedException("Unknown issue severity");
-    }
+    return switch (severity) {
+      case INFO -> RuleSeverity.INFO;
+      case MINOR -> RuleSeverity.MINOR;
+      case MAJOR -> RuleSeverity.MAJOR;
+      case BLOCKER -> RuleSeverity.BLOCKER;
+      case CRITICAL -> RuleSeverity.CRITICAL;
+      default -> throw new NotImplementedException("Unknown issue severity");
+    };
   }
 }

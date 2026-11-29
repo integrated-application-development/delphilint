@@ -91,7 +91,7 @@ public class AnalysisOrchestrator implements AutoCloseable {
                                 baseDir,
                                 relativePath,
                                 charsetDetector.detectCharset(baseDir.resolve(relativePath))))
-                    .collect(Collectors.toUnmodifiableList()));
+                    .toList());
 
     LOG.info("Added {} extra properties", properties.size());
 

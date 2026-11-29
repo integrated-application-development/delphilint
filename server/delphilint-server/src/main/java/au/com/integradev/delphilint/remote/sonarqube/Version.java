@@ -26,8 +26,7 @@ public class Version implements Comparable<Version> {
   private final List<Integer> versionParts;
 
   public Version(String version) throws NumberFormatException {
-    this.versionParts =
-        Arrays.stream(version.split("\\.", -1)).map(Integer::parseInt).collect(Collectors.toList());
+    this.versionParts = Arrays.stream(version.split("\\.", -1)).map(Integer::parseInt).toList();
   }
 
   @Override

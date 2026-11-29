@@ -48,8 +48,7 @@ public class RemoteRuleDescription {
         case "introduction":
           introDesc = getContent.apply(section);
           break;
-        case "default":
-        case "root_cause":
+        case "default", "root_cause":
           causeDesc = getContent.apply(section);
           break;
         case "how_to_fix":

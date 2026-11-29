@@ -28,15 +28,11 @@ public enum ImpactSeverity {
 
   public static ImpactSeverity fromSonarLintImpactSeverity(
       org.sonarsource.sonarlint.core.commons.ImpactSeverity severity) {
-    switch (severity) {
-      case LOW:
-        return LOW;
-      case MEDIUM:
-        return MEDIUM;
-      case HIGH:
-        return HIGH;
-      default:
-        throw new NotImplementedException("Unknown impact severity");
-    }
+    return switch (severity) {
+      case LOW -> LOW;
+      case MEDIUM -> MEDIUM;
+      case HIGH -> HIGH;
+      default -> throw new NotImplementedException("Unknown impact severity");
+    };
   }
 }

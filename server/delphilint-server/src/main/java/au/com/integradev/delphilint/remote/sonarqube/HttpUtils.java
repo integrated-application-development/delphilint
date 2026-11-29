@@ -62,7 +62,7 @@ public final class HttpUtils {
                     return result;
                   }
                 })
-            .collect(Collectors.toList());
+            .toList();
 
     return "?" + StringUtils.join(encodedParams, "&");
   }

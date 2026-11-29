@@ -88,7 +88,7 @@ public final class ResponseAnalyzeResult {
                     quickFix.message(),
                     quickFix.textEdits().stream()
                         .map(edit -> new TextEditData(edit.replacement(), edit.range()))
-                        .collect(Collectors.toList())))
-        .collect(Collectors.toList());
+                        .toList()))
+        .toList();
   }
 }

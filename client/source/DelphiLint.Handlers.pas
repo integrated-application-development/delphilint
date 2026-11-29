@@ -260,7 +260,7 @@ procedure TLineTracker.OnNotifierTriggered(OldLine: Integer; NewLine: Integer; D
 var
   ChangedLine: TChangedLine;
 begin
-  ChangedLine.FromLine := Data;
+  ChangedLine.FromLine := Integer(Data);
   ChangedLine.ToLine := NewLine;
   ChangedLine.Tracker := Self;
   FOnLineChanged.Notify(ChangedLine);
