@@ -30,25 +30,16 @@ public enum IssueStatus {
   REVIEWED;
 
   public static IssueStatus fromSonarQubeIssueStatus(String status) {
-    switch (status) {
-      case "OPEN":
-        return IssueStatus.OPEN;
-      case "CONFIRMED":
-        return IssueStatus.CONFIRMED;
-      case "REOPENED":
-        return IssueStatus.REOPENED;
-      case "RESOLVED":
-        return IssueStatus.RESOLVED;
-      case "CLOSED":
-        return IssueStatus.CLOSED;
-      case "ACCEPTED":
-        return IssueStatus.ACCEPTED;
-      case "TO_REVIEW":
-        return IssueStatus.TO_REVIEW;
-      case "REVIEWED":
-        return IssueStatus.REVIEWED;
-      default:
-        throw new NotImplementedException("Unknown issue status " + status);
-    }
+    return switch (status) {
+      case "OPEN" -> IssueStatus.OPEN;
+      case "CONFIRMED" -> IssueStatus.CONFIRMED;
+      case "REOPENED" -> IssueStatus.REOPENED;
+      case "RESOLVED" -> IssueStatus.RESOLVED;
+      case "CLOSED" -> IssueStatus.CLOSED;
+      case "ACCEPTED" -> IssueStatus.ACCEPTED;
+      case "TO_REVIEW" -> IssueStatus.TO_REVIEW;
+      case "REVIEWED" -> IssueStatus.REVIEWED;
+      default -> throw new NotImplementedException("Unknown issue status " + status);
+    };
   }
 }

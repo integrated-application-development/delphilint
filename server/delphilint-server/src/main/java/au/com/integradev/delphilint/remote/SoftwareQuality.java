@@ -26,15 +26,11 @@ public enum SoftwareQuality {
 
   public static SoftwareQuality fromSonarLintSoftwareQuality(
       org.sonarsource.sonarlint.core.commons.SoftwareQuality quality) {
-    switch (quality) {
-      case MAINTAINABILITY:
-        return MAINTAINABILITY;
-      case RELIABILITY:
-        return RELIABILITY;
-      case SECURITY:
-        return SECURITY;
-      default:
-        throw new NotImplementedException("Unknown software quality");
-    }
+    return switch (quality) {
+      case MAINTAINABILITY -> MAINTAINABILITY;
+      case RELIABILITY -> RELIABILITY;
+      case SECURITY -> SECURITY;
+      default -> throw new NotImplementedException("Unknown software quality");
+    };
   }
 }

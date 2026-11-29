@@ -27,17 +27,12 @@ public enum RuleType {
 
   public static RuleType fromSonarLintRuleType(
       org.sonarsource.sonarlint.core.commons.RuleType ruleType) {
-    switch (ruleType) {
-      case BUG:
-        return RuleType.BUG;
-      case CODE_SMELL:
-        return RuleType.CODE_SMELL;
-      case VULNERABILITY:
-        return RuleType.VULNERABILITY;
-      case SECURITY_HOTSPOT:
-        return RuleType.SECURITY_HOTSPOT;
-      default:
-        throw new NotImplementedException("Unknown rule type");
-    }
+    return switch (ruleType) {
+      case BUG -> RuleType.BUG;
+      case CODE_SMELL -> RuleType.CODE_SMELL;
+      case VULNERABILITY -> RuleType.VULNERABILITY;
+      case SECURITY_HOTSPOT -> RuleType.SECURITY_HOTSPOT;
+      default -> throw new NotImplementedException("Unknown rule type");
+    };
   }
 }

@@ -302,7 +302,7 @@ public class SonarQubeHost implements SonarHost {
       }
     }
 
-    if (stringBuilder.length() > 0) {
+    if (!stringBuilder.isEmpty()) {
       strings.add(stringBuilder.toString());
     }
 
@@ -333,8 +333,8 @@ public class SonarQubeHost implements SonarHost {
       issueBuilder.withCleanCode(sqIssue.getCleanCodeAttribute(), impacts);
     }
 
-    if (sqIssue instanceof SonarQubeIssue) {
-      issueBuilder.withHash(((SonarQubeIssue) sqIssue).getLineHash());
+    if (sqIssue instanceof SonarQubeIssue sonarQubeIssue) {
+      issueBuilder.withHash(sonarQubeIssue.getLineHash());
     }
 
     return issueBuilder.build();

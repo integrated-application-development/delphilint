@@ -22,7 +22,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.List;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -39,7 +38,7 @@ public class LogCleaner {
     LOG.debug("Looking for old log files to clean...");
     List<Path> logFiles;
     try (Stream<Path> logStream = Files.list(logPath)) {
-      logFiles = logStream.filter(this::isOldLog).collect(Collectors.toList());
+      logFiles = logStream.filter(this::isOldLog).toList();
     }
 
     LOG.debug("Cleaning {} old log files...", logFiles.size());

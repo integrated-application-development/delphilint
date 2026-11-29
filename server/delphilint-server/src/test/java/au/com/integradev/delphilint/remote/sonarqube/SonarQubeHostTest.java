@@ -687,7 +687,7 @@ class SonarQubeHostTest {
     var resolvedHotspots =
         resolvedIssues.stream()
             .filter(issue -> issue.getLikeType() == IssueLikeType.SECURITY_HOTSPOT)
-            .collect(Collectors.toList());
+            .toList();
 
     assertEquals(4, resolvedHotspots.size());
     assertTrue(
@@ -716,7 +716,7 @@ class SonarQubeHostTest {
     var unresolvedHotspots =
         unresolvedIssues.stream()
             .filter(issue -> issue.getLikeType() == IssueLikeType.SECURITY_HOTSPOT)
-            .collect(Collectors.toList());
+            .toList();
 
     assertEquals(3, unresolvedHotspots.size());
     assertEquals(

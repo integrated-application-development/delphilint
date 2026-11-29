@@ -47,37 +47,22 @@ public enum CleanCodeAttribute {
 
   public static CleanCodeAttribute fromSonarLintCleanCodeAttribute(
       org.sonarsource.sonarlint.core.commons.CleanCodeAttribute attr) {
-    switch (attr) {
-      case CONVENTIONAL:
-        return CONVENTIONAL;
-      case FORMATTED:
-        return FORMATTED;
-      case IDENTIFIABLE:
-        return IDENTIFIABLE;
-      case CLEAR:
-        return CLEAR;
-      case COMPLETE:
-        return COMPLETE;
-      case EFFICIENT:
-        return EFFICIENT;
-      case LOGICAL:
-        return LOGICAL;
-      case DISTINCT:
-        return DISTINCT;
-      case FOCUSED:
-        return FOCUSED;
-      case MODULAR:
-        return MODULAR;
-      case TESTED:
-        return TESTED;
-      case LAWFUL:
-        return LAWFUL;
-      case RESPECTFUL:
-        return RESPECTFUL;
-      case TRUSTWORTHY:
-        return TRUSTWORTHY;
-      default:
-        throw new NotImplementedException("Unknown clean code attribute");
-    }
+    return switch (attr) {
+      case CONVENTIONAL -> CONVENTIONAL;
+      case FORMATTED -> FORMATTED;
+      case IDENTIFIABLE -> IDENTIFIABLE;
+      case CLEAR -> CLEAR;
+      case COMPLETE -> COMPLETE;
+      case EFFICIENT -> EFFICIENT;
+      case LOGICAL -> LOGICAL;
+      case DISTINCT -> DISTINCT;
+      case FOCUSED -> FOCUSED;
+      case MODULAR -> MODULAR;
+      case TESTED -> TESTED;
+      case LAWFUL -> LAWFUL;
+      case RESPECTFUL -> RESPECTFUL;
+      case TRUSTWORTHY -> TRUSTWORTHY;
+      default -> throw new NotImplementedException("Unknown clean code attribute");
+    };
   }
 }

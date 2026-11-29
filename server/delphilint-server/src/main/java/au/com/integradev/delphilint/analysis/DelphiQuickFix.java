@@ -19,7 +19,6 @@ package au.com.integradev.delphilint.analysis;
 
 import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.sonarsource.sonarlint.core.analysis.api.ClientInputFileEdit;
@@ -48,7 +47,7 @@ public class DelphiQuickFix {
   private static List<DelphiTextEdit> convertInputFileEdit(ClientInputFileEdit fileEdit) {
     return fileEdit.textEdits().stream()
         .map(edit -> new DelphiTextEdit(edit.newText(), new TextRange(edit.range())))
-        .collect(Collectors.toList());
+        .toList();
   }
 
   public String message() {
