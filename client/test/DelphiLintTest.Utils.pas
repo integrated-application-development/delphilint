@@ -168,7 +168,7 @@ begin
 
   AllFiles := GetAllFiles;
 
-  Assert.AreEqual(4, Length(AllFiles));
+  Assert.AreEqual<NativeInt>(4, Length(AllFiles));
   Assert.AreEqual('abc.pas', AllFiles[0]);
   Assert.AreEqual('ghi.dpk', AllFiles[1]);
   Assert.AreEqual('myproject.dproj', AllFiles[2]);
@@ -185,7 +185,7 @@ begin
   MockIDEServices(IDEServices);
 
   AllFiles := GetAllFiles;
-  Assert.AreEqual(0, Length(AllFiles));
+  Assert.AreEqual<NativeInt>(0, Length(AllFiles));
 end;
 
 //______________________________________________________________________________________________________________________
@@ -214,7 +214,7 @@ begin
   Modules.Add(MockModule('jkl.pas'));
 
   OpenSourceModules := GetOpenSourceModules;
-  Assert.AreEqual(2, Length(OpenSourceModules));
+  Assert.AreEqual<NativeInt>(2, Length(OpenSourceModules));
   Assert.AreEqual('abc.pas', OpenSourceModules[0].FileName);
   Assert.AreEqual('jkl.pas', OpenSourceModules[1].FileName);
 end;
@@ -462,7 +462,7 @@ var
   MappedArray: TArray<string>;
 begin
   MappedArray := TArrayUtils.Map<Integer, string>([1,3,5,9,11], IntToStr);
-  Assert.AreEqual(5, Length(MappedArray));
+  Assert.AreEqual<NativeInt>(5, Length(MappedArray));
   Assert.AreEqual('1', MappedArray[0]);
   Assert.AreEqual('3', MappedArray[1]);
   Assert.AreEqual('5', MappedArray[2]);

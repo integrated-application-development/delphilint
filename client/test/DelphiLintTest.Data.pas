@@ -120,7 +120,7 @@ begin
     Assert.IsNotNull(Rule.CleanCode);
     Assert.AreEqual(ccaComplete, Rule.CleanCode.Attribute);
     Assert.AreEqual(cccIntentional, Rule.CleanCode.Category);
-    Assert.AreEqual(1, Rule.CleanCode.Impacts.Count);
+    Assert.AreEqual<NativeInt>(1, Rule.CleanCode.Impacts.Count);
     Assert.AreEqual(imsHigh, Rule.CleanCode.Impacts[sqaSecurity]);
   finally
     FreeAndNil(Rule);

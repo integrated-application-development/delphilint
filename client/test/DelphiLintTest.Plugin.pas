@@ -117,9 +117,9 @@ var
 begin
   BuildMockedContext(IDEServices);
 
-  Assert.AreEqual(0, IDEServices.IDE.PluginInfos.Count);
+  Assert.AreEqual<NativeInt>(0, IDEServices.IDE.PluginInfos.Count);
   Plugin := TIDEPlugin.Create(LintContext.IDEServices);
-  Assert.AreEqual(1, IDEServices.IDE.PluginInfos.Count);
+  Assert.AreEqual<NativeInt>(1, IDEServices.IDE.PluginInfos.Count);
 
   PluginInfo := IDEServices.IDE.PluginInfos[0];
   Assert.AreEqual(Format('DelphiLint %s', [DelphiLintVersion]), PluginInfo.Title);
@@ -173,10 +173,10 @@ begin
   BuildMockedContext(IDEServices);
 
   Plugin := TIDEPlugin.Create(LintContext.IDEServices);
-  Assert.AreEqual(0, IDEServices.IDE.EditorNotifiers.Count);
+  Assert.AreEqual<NativeInt>(0, IDEServices.IDE.EditorNotifiers.Count);
   Plugin.Init;
   try
-    Assert.AreEqual(1, IDEServices.IDE.EditorNotifiers.Count);
+    Assert.AreEqual<NativeInt>(1, IDEServices.IDE.EditorNotifiers.Count);
   finally
     Plugin.Deinit(IDEServices);
   end;
@@ -205,10 +205,10 @@ begin
       end);
 
     Plugin := TIDEPlugin.Create(LintContext.IDEServices);
-    Assert.AreEqual(2, ClassesToRegister.Count);
+    Assert.AreEqual<NativeInt>(2, ClassesToRegister.Count);
     Plugin.Init;
     try
-      Assert.AreEqual(0, ClassesToRegister.Count);
+      Assert.AreEqual<NativeInt>(0, ClassesToRegister.Count);
     finally
       Plugin.Deinit(IDEServices);
     end;
@@ -229,11 +229,11 @@ begin
   Plugin := TIDEPlugin.Create(LintContext.IDEServices);
   Plugin.Init;
   try
-    Assert.AreEqual(1, IDEServices.IDE.EditorNotifiers.Count);
+    Assert.AreEqual<NativeInt>(1, IDEServices.IDE.EditorNotifiers.Count);
   finally
     Plugin.Deinit(IDEServices);
   end;
-  Assert.AreEqual(0, IDEServices.IDE.EditorNotifiers.Count);
+  Assert.AreEqual<NativeInt>(0, IDEServices.IDE.EditorNotifiers.Count);
 end;
 
 //______________________________________________________________________________________________________________________
@@ -248,11 +248,11 @@ begin
   Plugin := TIDEPlugin.Create(LintContext.IDEServices);
   try
     Plugin.Init;
-    Assert.AreEqual(1, IDEServices.IDE.PluginInfos.Count);
+    Assert.AreEqual<NativeInt>(1, IDEServices.IDE.PluginInfos.Count);
   finally
     Plugin.Deinit(IDEServices);
   end;
-  Assert.AreEqual(0, IDEServices.IDE.PluginInfos.Count);
+  Assert.AreEqual<NativeInt>(0, IDEServices.IDE.PluginInfos.Count);
 end;
 
 //______________________________________________________________________________________________________________________
@@ -276,7 +276,7 @@ begin
   finally
     Plugin.Deinit(IDEServices);
   end;
-  Assert.AreEqual(0, IDEServices.IDE.PluginInfos.Count);
+  Assert.AreEqual<NativeInt>(0, IDEServices.IDE.PluginInfos.Count);
 end;
 
 //______________________________________________________________________________________________________________________
@@ -291,7 +291,7 @@ begin
   Plugin := TIDEPlugin.Create(LintContext.IDEServices);
   try
     Plugin.Init;
-    Assert.AreEqual(1, IDEServices.IDE.IDEInsightActions.Count);
+    Assert.AreEqual<NativeInt>(1, IDEServices.IDE.IDEInsightActions.Count);
     Assert.AreEqual(8, IDEServices.IDE.IDEInsightActions[0].ActionCount);
   finally
     Plugin.Deinit(IDEServices);
@@ -313,7 +313,7 @@ begin
   finally
     Plugin.Deinit(IDEServices);
   end;
-  Assert.AreEqual(0, IDEServices.IDE.IDEInsightActions.Count);
+  Assert.AreEqual<NativeInt>(0, IDEServices.IDE.IDEInsightActions.Count);
 end;
 
 //______________________________________________________________________________________________________________________
