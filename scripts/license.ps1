@@ -74,7 +74,7 @@ function Select-StringRaw([string]$Path, [string]$Pattern) {
 try {
   Push-Location $PSScriptRoot/..
 
-  Get-ChildItem server/delphilint-server -Filter *.java -Recurse `
+  Get-ChildItem server/delphilint-server, server/delphilint-core, server/delphilint-cli -Filter *.java -Recurse `
     | Where-Object { $Force -or (-not (Select-StringRaw -Path $_.FullName -Pattern "(?s)^\/\*")) } `
     | ForEach-Object {
       Remove-LicenseHeader -Path $_.FullName -Pattern "(?s)^\/\*.*?\*\/\r?\n?"

@@ -10,14 +10,14 @@ on:
     paths:
       - '.github/workflows/license-check.yml'
       - 'scripts/license.ps1'
-      - 'server/delphilint-server/**/*.java'
+      - 'server/delphilint-*/**/*.java'
       - 'client/**/*.pas'
       - 'companion/delphilint-vscode/src/**'
   pull_request:
     paths:
       - '.github/workflows/license-check.yml'
       - 'scripts/license.ps1'
-      - 'server/delphilint-server/**/*.java'
+      - 'server/delphilint-*/**/*.java'
       - 'client/**/*.pas'
       - 'companion/delphilint-vscode/src/**'
 jobs:

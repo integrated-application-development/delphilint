@@ -1,6 +1,6 @@
 # DelphiLint CLI – design note
 
-Status: prototype (branch `feature/delphilint-cli`).
+Status: proposed for inclusion, see issue #75.
 
 ## Goal
 

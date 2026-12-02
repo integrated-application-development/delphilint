@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+* Command-line interface (`delphilint-cli`) to run an analysis without the IDE and without
+  the server, e.g. in CI pipelines. See `docs/cli-design.md`.
+
 ### Changed
 
 * Java 17 or above is now required to run the DelphiLint server.
