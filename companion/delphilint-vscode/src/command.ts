@@ -134,9 +134,7 @@ function getDefaultConfiguration(): Configuration {
   };
 }
 
-async function retrieveEffectiveConfiguration(
-  projectFile: string
-): Promise<Configuration> {
+function retrieveEffectiveConfiguration(projectFile: string): Configuration {
   let config = getDefaultConfiguration();
 
   const projectOptions = getProjectOptions(projectFile);
@@ -146,8 +144,6 @@ async function retrieveEffectiveConfiguration(
     if (projectOptions.connectedMode()) {
       config.sonarHostUrl = projectOptions.sonarHostUrl();
       config.projectKey = projectOptions.projectKey();
-      console.log(settings.getSonarTokens());
-
       const sonarTokens = settings.getSonarTokens();
 
       config.apiToken =
@@ -185,7 +181,7 @@ async function analyzeFiles(
 
     let config;
     if (projectFile) {
-      config = await retrieveEffectiveConfiguration(projectFile);
+      config = retrieveEffectiveConfiguration(projectFile);
     } else {
       config = getDefaultConfiguration();
       config.baseDir = getDefaultBaseDir(files);
@@ -326,12 +322,12 @@ export async function analyzeAllOpenFiles(
 
 export async function chooseActiveProject() {
   const activeProject = await promptActiveProject();
-  await display.getStatusItem().with(async (resource) => {
+  await display.getStatusItem().with((resource) => {
     resource.setActiveProject(activeProject);
   });
 }
 
-export async function clearThisFile(
+export function clearThisFile(
   issueCollection: vscode.DiagnosticCollection
 ) {
   const activeTextEditor = vscode.window.activeTextEditor;

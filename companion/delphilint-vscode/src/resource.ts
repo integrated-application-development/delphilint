@@ -26,7 +26,7 @@ export class Exclusive<T> {
     this._waiting = [];
   }
 
-  async with(func: (resource: T) => Promise<void>) {
+  async with(func: (resource: T) => void | Promise<void>) {
     await this.acquire();
     try {
       await func(this._resource);
