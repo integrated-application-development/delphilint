@@ -130,11 +130,8 @@ public final class SonarServerUtils {
             .map(TrackableWrappers.ClientTrackable::new)
             .collect(Collectors.toCollection(LinkedList::new));
 
-    Set<TrackableWrappers.ServerTrackable> serverTrackables = new HashSet<>();
-
-    for (RemoteIssue remoteIssue : remoteIssues) {
-      serverTrackables.add(new TrackableWrappers.ServerTrackable(remoteIssue));
-    }
+    Set<ServerTrackable> serverTrackables =
+        remoteIssues.stream().map(ServerTrackable::new).collect(Collectors.toSet());
 
     Tracker<ClientTrackable, ServerTrackable> tracker = new Tracker<>();
     return tracker.track(() -> clientTrackables, () -> serverTrackables);

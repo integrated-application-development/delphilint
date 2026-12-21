@@ -103,7 +103,7 @@ begin
     Text := FLogList.Text;
   end;
 
-  Clipboard.AsText := SelectedLogText;
+  Clipboard.AsText := Text;
 end;
 
 //______________________________________________________________________________________________________________________
